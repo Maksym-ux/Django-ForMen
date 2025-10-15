@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block title %}Головна — ForMen{% endblock %}
+{% block content %}
+ <div class="hero">
+    <h1>Стиль для чоловіків</h1>
+    <h2>Нова колекція осінь–зима</h2>
+  </div>
+<div class="jumbotron py-5 text-center">
+  <h1 class="display-4">FORMEN</h1>
+  <p class="lead">Clothing and shoes — нова колекція</p>
+  <a class="btn btn-primary" href="{% url 'catalog' %}">Переглянути каталог</a>
+</div>
+{% endblock %}

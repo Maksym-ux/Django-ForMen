@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% block title %}Вхід — ForMen{% endblock %}
+{% block content %}
+<div class="form-box" id="login-section">
+  <h2>Вхід</h2>
+  <p class="text-muted text-center mb-4">Раді бачити вас знову 👋</p>
+
+  <form id="loginForm" method="post" action="{% url 'login' %}">
+    {% csrf_token %}
+    <div class="mb-3">
+      <label>Логін</label>
+      <input name="username" class="form-control" required>
+    </div>
+    <div class="mb-3">
+      <label>Пароль</label>
+      <input name="password" type="password" class="form-control" required>
+    </div>
+    <button type="submit" class="btn btn-primary btn-auth w-100">Увійти</button>
+  </form>
+
+  <div id="loginSuccess" class="alert alert-success mt-4" style="display:none;">
+    ✅ Ви успішно увійшли! Зачекайте...
+  </div>
+  <div id="loginError" class="alert alert-danger mt-4" style="display:none;">
+    ❌ Невірний логін або пароль.
+  </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const form = document.getElementById("loginForm");
+  const successBox = document.getElementById("loginSuccess");
+  const errorBox = document.getElementById("loginError");
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    successBox.style.display = "none";
+    errorBox.style.display = "none";
+
+    const formData = new FormData(form);
+    const response = await fetch(form.action, {
+      method: "POST",
+      headers: { "X-Requested-With": "XMLHttpRequest" },
+      body: formData
+    });
+
+    if (response.ok) {
+      successBox.style.display = "block";
+      form.style.display = "none";
+      setTimeout(() => window.location.href = "/", 1500);
+    } else {
+      errorBox.style.display = "block";
+    }
+  });
+});
+</script>
+{% endblock %}

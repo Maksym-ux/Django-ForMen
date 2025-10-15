@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% block title %}Реєстрація — ForMen{% endblock %}
+{% block content %}
+<div class="form-box" id="register-section">
+  <h2>Реєстрація</h2>
+  <p class="text-muted text-center mb-4">Створіть акаунт і приєднуйтесь до спільноти ForMen 💪</p>
+
+  <form id="registerForm" method="post" action="{% url 'register' %}">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn btn-primary btn-auth w-100">Зареєструватися</button>
+  </form>
+
+  <div id="registerSuccess" class="alert alert-success mt-4" style="display:none;">
+    ✅ Реєстрація успішна! Перенаправляємо на вхід...
+  </div>
+  <div id="registerError" class="alert alert-danger mt-4" style="display:none;">
+    ❌ Виникла помилка. Перевірте дані та спробуйте знову.
+  </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const form = document.getElementById("registerForm");
+  const successBox = document.getElementById("registerSuccess");
+  const errorBox = document.getElementById("registerError");
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    successBox.style.display = "none";
+    errorBox.style.display = "none";
+
+    const formData = new FormData(form);
+    const response = await fetch(form.action, {
+      method: "POST",
+      headers: { "X-Requested-With": "XMLHttpRequest" },
+      body: formData
+    });
+
+    if (response.ok) {
+      successBox.style.display = "block";
+      form.style.display = "none";
+      setTimeout(() => window.location.href = "{% url 'login' %}", 1500);
+    } else {
+      errorBox.style.display = "block";
+    }
+  });
+});
+</script>
+{% endblock %}
+

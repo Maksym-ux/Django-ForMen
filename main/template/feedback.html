@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+{% block title %}Зворотний зв’язок — ForMen{% endblock %}
+{% block content %}
+<div class="form-box" id="feedback-section">
+  <h2>Зворотний зв’язок</h2>
+  <p class="text-muted text-center mb-4">Маєте запитання або пропозицію? Напишіть нам нижче 👇</p>
+
+  <form id="feedbackForm" method="post" action="{% url 'feedback' %}">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn btn-primary btn-auth w-100">Надіслати</button>
+  </form>
+
+  <div id="feedbackSuccess" class="alert alert-success mt-4" style="display:none;">
+    ✅ Дякуємо! Ваше повідомлення успішно надіслано.
+  </div>
+  <div id="feedbackError" class="alert alert-danger mt-4" style="display:none;">
+    ❌ Виникла помилка. Спробуйте ще раз.
+  </div>
+</div>
+
+<script>
+     document.querySelectorAll('.form-group input, .form-group textarea').forEach(el => {
+    el.addEventListener('focus', () => el.parentNode.classList.add('focused'));
+    el.addEventListener('blur', () => {
+      if (!el.value) el.parentNode.classList.remove('focused');
+    });
+  });
+document.addEventListener("DOMContentLoaded", function () {
+  const form = document.getElementById("feedbackForm");
+  const successBox = document.getElementById("feedbackSuccess");
+  const errorBox = document.getElementById("feedbackError");
+
+  form.addEventListener("submit", async function (e) {
+    e.preventDefault();
+    successBox.style.display = "none";
+    errorBox.style.display = "none";
+
+    const formData = new FormData(form);
+
+    const response = await fetch(form.action, {
+      method: "POST",
+      headers: { "X-Requested-With": "XMLHttpRequest" },
+      body: formData
+    });
+
+    if (response.ok) {
+      form.reset();
+      successBox.style.display = "block";
+      form.style.display = "none";
+    } else {
+      errorBox.style.display = "block";
+    }
+  });
+});
+</script>
+{% endblock %}
+
